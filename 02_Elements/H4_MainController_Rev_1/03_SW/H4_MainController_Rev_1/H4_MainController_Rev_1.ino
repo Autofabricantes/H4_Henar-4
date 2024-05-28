@@ -29,10 +29,21 @@
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // ---------------------------------------------------Control and Configuration values Definition-------------------------------------------
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// MODEL VERSION, TO HAVE SEVERAL I2C CONFIGURATIONS IN THE SAME SCRIPT
+//#define PROONLY_2024_05_26_MODEL_A
+#define PROONLY_2024_05_26_MODEL_B
+//#define FULL_DEFAULT
+// MODIFIER CONSTANTS
+#define PRO_ONLY
+#define SINGLE_CONTROL_PADS
 // Constant Value Definition
 const bool OFF                  = 0;
 const bool ON                   = 1;
+#ifdef PRO_ONLY
+const byte qPadNotes             = 7;
+#else
 const byte qPadNotes             = 18;
+#endif
 const byte OCTAVE_MIN            = 4;
 const byte OCTAVE_MAX            = 5;
 const byte INSTRUMENT_MIN        = 0;
@@ -86,34 +97,81 @@ byte controlMessageProNatural[PRO + 1] = {NOTE_E1, NOTE_F1};
 // -----------------------------------------------------------------------------------------------------------------------------------------
 int inMssg[10] = {0,0,0,0,0,0,0,0,0,0};
 
+#ifdef PRO_ONLY
+int PadProActivation[2][7] = {{1,1,1,1,1,1,1},
+                              {1,1,1,1,1,1,1}};
+#else
 int PadProActivation[2][18] = {{1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
                               {1,0,1,1,0,1,0,1,1,0,1,0,1,0,1,1,0,1}};
+#endif
 
+#ifdef PROONLY_2024_05_26_MODEL_A
 // Pad I2C Direction definition
-H4_PadController PadNotes[qPadNotes] = {H4_PadController(0,14),
-                                 H4_PadController(1,37),
-                                 H4_PadController(2,29),
-                                 H4_PadController(3,27),
-                                 H4_PadController(4,36),
-                                 H4_PadController(5,26),
-                                 H4_PadController(6,43),
-                                 H4_PadController(7,25),
-                                 H4_PadController(8,24),
-                                 H4_PadController(9,35),
-                                 H4_PadController(10,23),
-                                 H4_PadController(11,32),
-                                 H4_PadController(12,22),
-                                 H4_PadController(13,31),
-                                 H4_PadController(14,21),
-                                 H4_PadController(15,20),
-                                 H4_PadController(16,34),
-                                 H4_PadController(17,42)};
-H4_PadController PadOctaver     = H4_PadController(0,10);
-H4_PadController PadInstrument  = H4_PadController(0,39);
-H4_PadController PadScaler      = H4_PadController(0,41);
-H4_PadController PadMode        = H4_PadController(0,40);
-H4_PadController PadProNatural  = H4_PadController(0,18);
-H4_PadController PadVoiceDescription = H4_PadController(0,12);
+H4_PadController PadNotes[qPadNotes] = {H4_PadController(0,79),
+                                 H4_PadController(1,80),
+                                 H4_PadController(2,81),
+                                 H4_PadController(3,82),
+                                 H4_PadController(4,83),
+                                 H4_PadController(5,84),
+                                 H4_PadController(6,85)};
+H4_PadController PadOctaver     = H4_PadController(0,77);
+H4_PadController PadInstrument_Single_UP  = H4_PadController(0,78);
+H4_PadController PadInstrument_Single_DW  = H4_PadController(0,NO_PAD);
+H4_PadController PadScaler_Single_UP      = H4_PadController(0,76);
+H4_PadController PadScaler_Single_DW      = H4_PadController(0,75);
+H4_PadController PadMode_Single_UP        = H4_PadController(0,74);
+H4_PadController PadMode_Single_DW        = H4_PadController(0,73);
+H4_PadController PadProNatural  = H4_PadController(0,NO_PAD);
+H4_PadController PadVoiceDescription = H4_PadController(0,NO_PAD);
+#endif
+
+#ifdef PROONLY_2024_05_26_MODEL_B
+// Pad I2C Direction definition
+H4_PadController PadNotes[qPadNotes] = {H4_PadController(0,96),
+                                 H4_PadController(1,97),
+                                 H4_PadController(2,98),
+                                 H4_PadController(3,86),
+                                 H4_PadController(4,87),
+                                 H4_PadController(5,88),
+                                 H4_PadController(6,89)};
+H4_PadController PadOctaver     = H4_PadController(0,94);
+H4_PadController PadInstrument_Single_UP  = H4_PadController(0,30);
+H4_PadController PadInstrument_Single_DW  = H4_PadController(0,NO_PAD);
+H4_PadController PadScaler_Single_UP      = H4_PadController(0,94);
+H4_PadController PadScaler_Single_DW      = H4_PadController(0,NO_PAD);
+H4_PadController PadMode_Single_UP        = H4_PadController(0,95);
+H4_PadController PadMode_Single_DW        = H4_PadController(0,77);
+H4_PadController PadProNatural  = H4_PadController(0,NO_PAD);
+H4_PadController PadVoiceDescription = H4_PadController(0,NO_PAD);
+#endif
+
+#ifdef FULL_DEFAULT
+// Pad I2C Direction definition
+H4_PadController PadNotes[qPadNotes] = {H4_PadController(0,56),
+                                 H4_PadController(1,59),
+                                 H4_PadController(2,57),
+                                 H4_PadController(3,58),
+                                 H4_PadController(4,60),
+                                 H4_PadController(5,53),
+                                 H4_PadController(6,64),
+                                 H4_PadController(7,54),
+                                 H4_PadController(8,55),
+                                 H4_PadController(9,73),
+                                 H4_PadController(10,65),
+                                 H4_PadController(11,71),
+                                 H4_PadController(12,66),
+                                 H4_PadController(13,70),
+                                 H4_PadController(14,72),
+                                 H4_PadController(15,67),
+                                 H4_PadController(16,69),
+                                 H4_PadController(17,68)};
+H4_PadController PadOctaver     = H4_PadController(0,50);
+H4_PadController PadInstrument  = H4_PadController(0,62);
+H4_PadController PadScaler      = H4_PadController(0,63);
+H4_PadController PadMode        = H4_PadController(0,61);
+H4_PadController PadProNatural  = H4_PadController(0,51);
+H4_PadController PadVoiceDescription = H4_PadController(0,52);
+#endif
 
 H4_MIDIController MIDI          = H4_MIDIController();
 #ifdef  LEDSIGNALLING
@@ -121,11 +179,17 @@ H4_MIDIController MIDI          = H4_MIDIController();
 #endif
 
 int octaveCorrector[6]              = {0, 1, 0, 0, 0, 1};
+
+// ON RESET DEFINITION
 byte currentInstrument              = INSTRUMENT_MIN;   // Channel is also the Instrument
 byte currentScale                   = SCALE_MIN;   // Channel is also the Instrument
 int currentOctave                   = OCTAVE_MIN;   // Starting at value NOTE_C5 60
 byte currentMode                    = MODE_MIN;
+#ifdef PRO_ONLY
+byte currentProNatural              = PRO;
+#else
 byte currentProNatural              = NATURAL;
+#endif
 byte currentVoiceDescription  = ON;
 
 int iterator = 0;
@@ -304,7 +368,11 @@ void set_allPadNote(int scaleId, int instrumentId, boolean proNaturalMode){
                                   BLINKDURATION,FADEDURATION,
                                   PadProActivation[proNaturalMode][i],CH_OFF,CH_OFF,CH_OFF,
                                   CH_THR,CH_THR,CH_THR,CH_THR);
+#ifndef PRO_ONLY
        PadNotes[i].set_padInstruction(instrumentId, NOTE_ON, NOTE_OFF, SCALES[scaleToSet][i], MAX_MIDIVELOCITY, 0);
+#else
+       PadNotes[i].set_padInstruction(instrumentId, NOTE_ON, NOTE_OFF, SCALES_PROONLY[scaleToSet][i], MAX_MIDIVELOCITY, 0);
+#endif
     }
     swipeColor_allPads();   // Makes the visual changes to the new configuration
 }
@@ -316,12 +384,27 @@ void set_allPadNote(int scaleId, int instrumentId, boolean proNaturalMode){
 void set_PadInstrument(int instrumentId){
   int primaryColorToSet = PadInstrumentColor[instrumentId][0];
   int secondaryColorToSet = PadInstrumentColor[instrumentId][1];
+#ifndef SINGLE_CONTROL_PADS
   PadInstrument.set_padConfiguration(primaryColorToSet,secondaryColorToSet,
                                   DISCONNECTEDCOLOR,CONNECTEDCOLOR,
                                   BLINKDURATION,FADEDURATION,
                                   CH_ON,CH_OFF,CH_OFF,CH_ON,
                                   CH_THR,CH_THR,CH_THR,CH_THR);
   individualSwipeColor_SinglePad(&PadInstrument);
+#else
+  PadInstrument_Single_UP.set_padConfiguration(primaryColorToSet,secondaryColorToSet,
+                                DISCONNECTEDCOLOR,CONNECTEDCOLOR,
+                                BLINKDURATION,FADEDURATION,
+                                CH_ON,CH_OFF,CH_OFF,CH_ON,
+                                CH_THR,CH_THR,CH_THR,CH_THR);
+  PadInstrument_Single_DW.set_padConfiguration(primaryColorToSet,secondaryColorToSet,
+                                DISCONNECTEDCOLOR,CONNECTEDCOLOR,
+                                BLINKDURATION,FADEDURATION,
+                                CH_ON,CH_OFF,CH_OFF,CH_ON,
+                                CH_THR,CH_THR,CH_THR,CH_THR);
+  individualSwipeColor_SinglePad(&PadInstrument_Single_UP);
+  individualSwipeColor_SinglePad(&PadInstrument_Single_DW);
+#endif
 }
 
 /**
@@ -329,6 +412,7 @@ void set_PadInstrument(int instrumentId){
  * @param proNatural  current proNatural Mode
  */
 void set_PadMode(int proNatural){
+#ifndef SINGLE_CONTROL_PADS
   PadMode.set_padConfiguration(PadModeColor[proNatural][0],
                                     PadModeColor[proNatural][1],
                                     DISCONNECTEDCOLOR,CONNECTEDCOLOR,
@@ -337,7 +421,28 @@ void set_PadMode(int proNatural){
                                     CH_OFF,CH_OFF,
                                     proNatural,
                                     CH_THR,CH_THR,CH_THR,CH_THR);
-   individualSwipeColor_SinglePad(&PadMode);
+  individualSwipeColor_SinglePad(&PadMode);
+#else
+  PadMode_Single_UP.set_padConfiguration(PadModeColor[proNatural][0],
+                                    PadModeColor[proNatural][1],
+                                    DISCONNECTEDCOLOR,CONNECTEDCOLOR,
+                                    BLINKDURATION,FADEDURATION,
+                                    proNatural,
+                                    CH_OFF,CH_OFF,
+                                    proNatural,
+                                    CH_THR,CH_THR,CH_THR,CH_THR);
+  PadMode_Single_DW.set_padConfiguration(PadModeColor[proNatural][0],
+                                    PadModeColor[proNatural][1],
+                                    DISCONNECTEDCOLOR,CONNECTEDCOLOR,
+                                    BLINKDURATION,FADEDURATION,
+                                    proNatural,
+                                    CH_OFF,CH_OFF,
+                                    proNatural,
+                                    CH_THR,CH_THR,CH_THR,CH_THR);
+
+   individualSwipeColor_SinglePad(&PadMode_Single_UP);
+   individualSwipeColor_SinglePad(&PadMode_Single_DW);
+#endif
 }
 
 /**
@@ -345,6 +450,7 @@ void set_PadMode(int proNatural){
  * @param proNatural  current proNatural Mode
  */
 void set_PadScaler(int proNatural){
+#ifndef SINGLE_CONTROL_PADS
   PadScaler.set_padConfiguration(PadScalerColor[proNatural][0],
                                     PadScalerColor[proNatural][1],
                                     DISCONNECTEDCOLOR,CONNECTEDCOLOR,
@@ -354,7 +460,28 @@ void set_PadScaler(int proNatural){
                                     proNatural,
                                     CH_THR,CH_THR,CH_THR,CH_THR);
    individualSwipeColor_SinglePad(&PadScaler);
+#else
+  PadScaler_Single_UP.set_padConfiguration(PadScalerColor[proNatural][0],
+                                    PadScalerColor[proNatural][1],
+                                    DISCONNECTEDCOLOR,CONNECTEDCOLOR,
+                                    BLINKDURATION,FADEDURATION,
+                                    proNatural,
+                                    CH_OFF,CH_OFF,
+                                    proNatural,
+                                    CH_THR,CH_THR,CH_THR,CH_THR);
+  PadScaler_Single_DW.set_padConfiguration(PadScalerColor[proNatural][0],
+                                    PadScalerColor[proNatural][1],
+                                    DISCONNECTEDCOLOR,CONNECTEDCOLOR,
+                                    BLINKDURATION,FADEDURATION,
+                                    proNatural,
+                                    CH_OFF,CH_OFF,
+                                    proNatural,
+                                    CH_THR,CH_THR,CH_THR,CH_THR);
+   individualSwipeColor_SinglePad(&PadScaler_Single_UP);
+   individualSwipeColor_SinglePad(&PadScaler_Single_DW);
+#endif
 }
+
 
 /**
  * @brief Sets the PadOctaver according to the current PadOctaver (global) and proNatural Mode
@@ -465,8 +592,13 @@ void read_octaverPad(){
 void read_instrumentPad(){
   int padUp = 0;
   int padDown = 0;
+#ifndef SINGLE_CONTROL_PADS
   padUp = PadInstrument.get_padEvent(3);
   padDown = PadInstrument.get_padEvent(0);
+#else
+  padUp = PadInstrument_Single_UP.get_padEvent(0);
+  padDown = PadInstrument_Single_DW.get_padEvent(0);
+#endif
   if(padUp == EVENT_TO_ON){
     if(currentInstrument < INSTRUMENT_MAX){
       currentInstrument++;
@@ -505,11 +637,23 @@ void read_instrumentPad(){
 void read_scalerPad(){
   int padUp = 0;
   int padDown = 0;
+
+#ifndef SINGLE_CONTROL_PADS
   padUp = PadScaler.get_padEvent(3);
   padDown = PadScaler.get_padEvent(0);
+#else
+  padUp = PadScaler_Single_UP.get_padEvent(0);
+  padDown = PadScaler_Single_DW.get_padEvent(0);
+#endif
+
   if(padUp == EVENT_TO_ON){
     if(currentScale < SCALE_MAX){
       currentScale++;
+      sendVoiceCommand(CH_CONTROL, NOTE_ON, controlMessageScaler[currentScale], 127);
+      MIDI.MIDIOFF_FIX(currentInstrument, NOTE_C3, NOTE_C10);
+      set_allPadNote(currentScale, currentInstrument, currentProNatural);
+    }else if(currentScale == SCALE_MAX){
+      currentScale == SCALE_MIN;
       sendVoiceCommand(CH_CONTROL, NOTE_ON, controlMessageScaler[currentScale], 127);
       MIDI.MIDIOFF_FIX(currentInstrument, NOTE_C3, NOTE_C10);
       set_allPadNote(currentScale, currentInstrument, currentProNatural);
@@ -517,6 +661,11 @@ void read_scalerPad(){
   }else if(padDown == EVENT_TO_ON){
     if(currentScale > SCALE_MIN){
       currentScale--;
+      sendVoiceCommand(CH_CONTROL, NOTE_ON, controlMessageScaler[currentScale], 127);
+      MIDI.MIDIOFF_FIX(currentInstrument, NOTE_C3, NOTE_C10);
+      set_allPadNote(currentScale, currentInstrument, currentProNatural);
+    }else if(currentScale == SCALE_MIN){
+      currentScale == SCALE_MAX;
       sendVoiceCommand(CH_CONTROL, NOTE_ON, controlMessageScaler[currentScale], 127);
       MIDI.MIDIOFF_FIX(currentInstrument, NOTE_C3, NOTE_C10);
       set_allPadNote(currentScale, currentInstrument, currentProNatural);
@@ -530,8 +679,15 @@ void read_scalerPad(){
 void read_modePad(){
   int padUp = 0;
   int padDown = 0;
+
+#ifndef SINGLE_CONTROL_PADS
   padUp = PadMode.get_padEvent(3);
   padDown = PadMode.get_padEvent(0);
+#else
+  padUp = PadMode_Single_UP.get_padEvent(0);
+  padDown = PadMode_Single_DW.get_padEvent(0);
+#endif
+
   if(padUp == EVENT_TO_ON){
     if(currentMode < MODE_MAX){
         currentMode++;

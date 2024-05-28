@@ -102,7 +102,8 @@ void setup() {
 */
 void loop() {
   Serial.println("AYY");
-  ledActivity(LED_ID_FADEFROMNUCLEO, WHITE_LOW, WHITE_LOW, 50);
+  //ledActivity(LED_ID_ALLSTRIPE, WHITE_LOW, WHITE_LOW, 50);
+  LED.setAllStripe(WHITE_LOW);
   delay(500);
   delay(200);
 }

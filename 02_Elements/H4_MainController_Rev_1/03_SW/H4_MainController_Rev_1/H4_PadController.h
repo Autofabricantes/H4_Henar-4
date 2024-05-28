@@ -12,6 +12,7 @@
 const int SIGNATURE_ADDR = 0;  // EEPROM Signature Address
 // Signature Value
 const int SIGNATURE = 90;      // Signature 0x5A 0x01011010 -> Very hard to be random
+const byte NO_PAD   = 0;    // Use this I2C Direction for Pads that are not present
 
 // Color codes definition
 #define  BLACK_OFF           0
@@ -57,7 +58,7 @@ const int DEFAULT_CH_Thr_3 = 80;          // AVERAGE
 
 const bool CH_OFF           = 0;           // ON
 const bool CH_ON            = 1;           // OFF
-const byte CH_THR            = 40;          // AVERAGE
+const byte CH_THR           = 70;          // AVERAGE
 const int DISCONNECTEDCOLOR = RED_HIGH;
 const int CONNECTEDCOLOR    = BLUE_HIGH;
 const int OFFCOLOR          = BLACK_OFF; 

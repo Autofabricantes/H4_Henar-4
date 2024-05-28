@@ -45,6 +45,12 @@ void H4_PadController::set_padConfiguration(byte primaryColor, byte secondaryCol
   CONF.CH_Thr_1 = CH_Thr_1;
   CONF.CH_Thr_2 = CH_Thr_2;
   CONF.CH_Thr_3 = CH_Thr_3;
+
+  // Control for non used PAD IDs
+  if(CONF.i2cDIR == NO_PAD){
+    return;
+  }
+
   // Send Configuration messages
   byte setColorMSSG[7] = {SET_COLOR, primaryColor, secondaryColor, disconnectedColor, connectedColor, blinkDuration, fadeDuration};
   Wire.beginTransmission(CONF.i2cDIR); 
@@ -62,6 +68,10 @@ void H4_PadController::set_padConfiguration(byte primaryColor, byte secondaryCol
 };
 
 void H4_PadController::set_padLedActivity(byte ledActivity_id, byte ledActivity_primaryCode, byte ledActivity_secondaryCode, byte ledActivity_duration){
+      // Control for non used PAD IDs
+  if(CONF.i2cDIR == NO_PAD){
+    return;
+  }
   // Send Configuration messages
   byte setLedActivityMSSG[5] = {SET_LEDACTIVITY, ledActivity_id, ledActivity_primaryCode, ledActivity_secondaryCode, ledActivity_duration};
   Wire.beginTransmission(CONF.i2cDIR); 
@@ -72,12 +82,15 @@ void H4_PadController::set_padLedActivity(byte ledActivity_id, byte ledActivity_
 };
 
 int H4_PadController::get_padEvent(int CH_ID){
-  
+  // Control for non used PAD IDs
+  if(CONF.i2cDIR == NO_PAD){
+    return NO_EVENT;
+  }
   Wire.beginTransmission(CONF.i2cDIR); 
   Wire.write(getChMSSG[0]);
   Wire.endTransmission();
   delay(1);
-  Wire.requestFrom(CONF.i2cDIR, 9);
+  Wire.requestFrom(CONF.i2cDIR, (uint8_t)9);
   recieveResponse(0);
 
   int padNow = 1 + CH_ID;
@@ -96,6 +109,10 @@ int H4_PadController::get_padEvent(int CH_ID){
 
 
 void H4_PadController::recieveResponse(int HowMany){
+    // Control for non used PAD IDs
+  if(CONF.i2cDIR == NO_PAD){
+    return;
+  }
   int i = 0;
   //Serial.print("\n I2C RECIEVE for I2C ");
   //Serial.print(CONF.i2cDIR);
